@@ -1,0 +1,1 @@
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent;user-select:none}body{display:grid;place-items:center;cursor:grab;touch-action:none}body:active{cursor:grabbing}img{width:100%;height:100%;object-fit:contain;pointer-events:none}body[data-kind=ball] img{transform:rotate(var(--angle,0deg))}

@@ -1,0 +1,7 @@
+'use strict';const q=new URLSearchParams(location.search),rim=q.get('kind')==='rim',kind=rim||q.get('kind')==='mat'?'mat':'ball',img=document.getElementById('toy');document.body.dataset.kind=kind;
+function style(key){const keys=kind==='ball'?['base','cream','oat','stardust','acorn','shell']:['base','leaf','flower','feather','knit','velvet'];if(!keys.includes(key))key='base';const base='toy-art/'+kind+'-'+key;img.onerror=()=>{img.onerror=null;if(rim){img.hidden=true;}else img.src=base+'.svg';};img.hidden=false;img.src=base+(rim?'-rim':'')+'.png';}
+style(q.get('theme'));window.toyAPI.onStyle(style);window.toyAPI.onRoll(n=>{if(Number.isFinite(n))document.body.style.setProperty('--angle',n+'deg');});
+let pointer=null;document.body.addEventListener('pointerdown',e=>{if(rim||e.button!==0||pointer!==null)return;e.preventDefault();pointer=e.pointerId;try{document.body.setPointerCapture(pointer);}catch{}window.toyAPI.down();});
+function end(e,cancel=false){if(pointer===null||e.pointerId!==pointer)return;pointer=null;cancel?window.toyAPI.cancel():window.toyAPI.up();}document.body.addEventListener('pointerup',e=>end(e));document.body.addEventListener('pointercancel',e=>end(e,true));document.body.addEventListener('lostpointercapture',e=>end(e,true));window.addEventListener('blur',()=>{if(pointer!==null){pointer=null;window.toyAPI.cancel();}});
+
+window.toyAPI.onCancel(()=>{const old=pointer;pointer=null;if(old!==null&&document.body.hasPointerCapture(old))document.body.releasePointerCapture(old);});

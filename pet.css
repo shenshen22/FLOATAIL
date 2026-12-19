@@ -1,0 +1,32 @@
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent;user-select:none}#pet{width:100%;height:100%;cursor:grab;touch-action:none}#pet:active{cursor:grabbing}svg{width:100%;height:100%;display:block;overflow:visible}.bounce,.face-direction,.tail,.leg{transform-box:fill-box;transform-origin:center}.face-direction{scale:var(--facing,1) 1}.hearts,.zzz,.closed-eyes{opacity:0}.tail{transform-origin:0% 65%;animation:sway 2.6s ease-in-out infinite}.eyes{animation:blink 5s infinite}.bounce{animation:breathe 2.8s ease-in-out infinite;transform-origin:50% 100%}[data-state=walk] .bounce{animation:walk .43s ease-in-out infinite}[data-state=walk] .leg.a{animation:leg .43s ease-in-out infinite}[data-state=walk] .leg.b{animation:leg .43s ease-in-out infinite reverse}[data-state=sleep] .eyes,[data-state=happy] .eyes{opacity:0;animation:none}[data-state=sleep] .closed-eyes,[data-state=happy] .closed-eyes{opacity:1}[data-state=sleep] .zzz{opacity:1;animation:float 2s infinite}[data-state=happy] .hearts{opacity:1;animation:float 1.2s ease-out both}[data-state=happy] .bounce{animation:walk .35s ease-in-out 3}[data-state=drag] .bounce{animation:none}@keyframes breathe{50%{transform:scale(1.025,.98)}}@keyframes sway{50%{transform:rotate(-9deg)}}@keyframes blink{0%,92%,100%{opacity:1}95%,97%{opacity:0}}@keyframes walk{50%{transform:translateY(-4px) rotate(2deg)}}@keyframes leg{50%{transform:translateX(4px)}}@keyframes float{from{transform:translateY(3px);opacity:.5}to{transform:translateY(-7px);opacity:1}}
+
+/* V0.2: transparent PNG layer, legacy SVG remains a safe fallback. */
+#pet{position:relative;isolation:isolate}
+.mori-layer{position:absolute;inset:0;pointer-events:none;display:none;transform-origin:50% 88%;}
+#mori-image{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;transform:scaleX(var(--facing,1));pointer-events:none;}
+#mori-image[hidden]{display:none}
+.legacy-art{position:relative;pointer-events:none;z-index:1}
+[data-art=mori] .mori-layer{display:block}
+[data-art=mori] .legacy-art .bounce,[data-art=mori] .legacy-art .shadow{display:none}
+[data-art=mori][data-sequence=no][data-state=idle] .mori-layer{animation:breathe 3.2s ease-in-out infinite}
+[data-art=mori][data-sequence=no][data-state=walk] .mori-layer{animation:walk .65s ease-in-out infinite}
+[data-art=mori][data-sequence=no][data-state=sleep] .mori-layer{animation:breathe 4s ease-in-out infinite}
+[data-art=mori][data-sequence=no][data-state=happy] .mori-layer{animation:walk .4s ease-in-out 2}
+@media(prefers-reduced-motion:reduce){[data-art=mori] .mori-layer{animation:none!important}}
+/* V0.3 static pose effects; no synthetic bobbing during real walking frames. */
+[data-art=mori][data-state=sit] .mori-layer,[data-art=mori][data-state=play] .mori-layer{animation:breathe 4s ease-in-out infinite}
+[data-art=mori][data-state=stretch] .mori-layer{animation:none}
+[data-hearts=no] .hearts{display:none!important}
+/* keep only the subtle original breathing for static sleep, not a slide on walk frames */
+@media(prefers-reduced-motion:reduce){.mori-layer,.bounce,.hearts,.zzz{animation:none!important}}
+/* V0.8: gentler grounded posture movement. Do not move the bed anchor or
+   add a second vertical jump to Mochi's actual airborne sprites. */
+@keyframes cozyBreathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.009,.991)}}
+@keyframes cozyHappy{0%,100%{transform:scale(1,1)}50%{transform:scale(1.014,.985)}}
+[data-art=mori] .mori-layer{transform-origin:50% 91%}
+[data-art=mori][data-sequence=no][data-state=idle] .mori-layer,[data-art=mori][data-sequence=no][data-state=sit] .mori-layer{animation:cozyBreathe 4.5s ease-in-out infinite}
+[data-art=mori][data-sequence=no][data-state=sleep] .mori-layer{animation:cozyBreathe 5.8s ease-in-out infinite}
+[data-art=mori][data-sequence=no][data-state=play] .mori-layer{animation:cozyBreathe 2.4s ease-in-out infinite}
+[data-art=mori][data-sequence=no][data-state=happy] .mori-layer{animation:cozyHappy .55s ease-in-out 2}
+[data-visible=no] *{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){[data-art=mori] .mori-layer{animation:none!important}}

@@ -1,0 +1,32 @@
+# Generated dependencies and builds
+node_modules/
+dist/
+out/
+coverage/
+*.log
+*.exe
+*.msi
+*.asar
+*.zip
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+.npmrc
+floatail-*.json
+floatail-*.log*
+*credential*.json
+*secret*.json
+*backup*.json
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini

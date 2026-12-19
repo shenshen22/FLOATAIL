@@ -1,0 +1,10 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict');const {normalize,petSettings,nextState,safeId,maskHit}=require('./settings');
+test('initial settings activates Mori only',()=>{const s=normalize({},['mori','rabbit']);assert.deepEqual(s.active,['mori']);assert.equal(s.pets.mori.size,100);});
+test('invalid settings are sanitized and clamped',()=>{assert.deepEqual(petSettings({size:999,speed:-4,activity:NaN,top:'yes',hearts:false}),{size:150,speed:0,activity:35,top:true,hearts:false,visible:true});});
+test('active pets are valid, unique, maximum three',()=>assert.deepEqual(normalize({active:['a','a','invalid','b','c','d']},['a','b','c','d']).active,['a','b','c']));
+test('explicit no active pets persists',()=>assert.deepEqual(normalize({active:[]},['mori']).active,[]));
+test('invalid directory ids rejected',()=>{for(const id of ['../other','a/b','__proto__','constructor',''])assert.equal(safeId(id),false);});
+test('wake up and stretch transitions',()=>{assert.equal(nextState('sleep',.01,35),'stretch');assert.equal(nextState('stretch',.01,35),'idle');assert.equal(nextState('happy',.99,35),'idle');});
+test('activity influences walk chance',()=>{assert.notEqual(nextState('idle',.5,0),'walk');assert.equal(nextState('idle',.5,100),'walk');});
+test('alpha mask uses correct letterbox and direction',()=>{const m=Array(2304).fill('0');m[24*48+12]='1';const b={x:100,y:200,width:156,height:144};assert.equal(maskHit(m.join(''),{x:143,y:273},b,1),true);assert.equal(maskHit(m.join(''),{x:212,y:273},b,-1),true);assert.equal(maskHit(m.join(''),{x:100,y:200},b,1),false);assert.equal(maskHit(null,{x:100,y:200},b,1),null);});

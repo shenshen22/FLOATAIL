@@ -1,0 +1,11 @@
+'use strict';
+const pet=document.querySelector('#pet');let active=null;
+window.petAPI.onFrame?.(f=>window.moriArt?.setFrame(f));
+window.petAPI.onState(s=>{pet.dataset.state=s;window.moriArt?.setState(s);});
+window.petAPI.onOptions(o=>{pet.dataset.hearts=o.hearts?'yes':'no';});
+window.petAPI.onFacing(f=>{pet.style.setProperty('--facing',String(f));});
+pet.addEventListener('pointerdown',e=>{if(e.button!==0)return;active=e.pointerId;try{pet.setPointerCapture(e.pointerId);}catch{}window.petAPI.down();});
+pet.addEventListener('pointerup',e=>{if(active!==e.pointerId)return;active=null;window.petAPI.up();});
+pet.addEventListener('pointercancel',()=>{active=null;window.petAPI.cancel();});
+pet.addEventListener('lostpointercapture',()=>{if(active!==null){active=null;window.petAPI.cancel();}});
+pet.addEventListener('contextmenu',e=>{e.preventDefault();window.petAPI.menu();});

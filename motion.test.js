@@ -1,0 +1,13 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict');
+const {constrain,step,hitTest}=require('./motion');
+const a={x:0,y:0,width:1920,height:1040},w=156,h=144;
+test('clamps top-left',()=>assert.deepEqual(constrain(-10,-10,a,w,h),{x:0,y:0}));
+test('clamps bottom-right above taskbar',()=>assert.deepEqual(constrain(1900,1030,a,w,h),{x:1764,y:896}));
+test('negative monitor coordinates',()=>assert.deepEqual(constrain(-2000,900,{x:-1920,y:0,width:1920,height:1080},w,h),{x:-1920,y:900}));
+test('horizontal bounce',()=>{const s=step(1763,20,50,0,a,w,h,.1);assert.equal(s.x,1764);assert.equal(s.vx,-50);});
+test('vertical bounce',()=>{const s=step(30,1,0,-40,a,w,h,.1);assert.equal(s.y,0);assert.equal(s.vy,40);});
+test('fractional movement preserved',()=>assert.equal(step(20,20,10,0,a,w,h,.035).x,20.35));
+test('center responds to mouse',()=>assert.equal(hitTest({x:78,y:85},{x:0,y:0,width:w,height:h}),true));
+test('transparent corner passes through',()=>assert.equal(hitTest({x:1,y:1},{x:0,y:0,width:w,height:h}),false));
+test('10000 simulated movement steps stay in bounds',()=>{let s={x:55,y:80,vx:47,vy:35};for(let i=0;i<10000;i++){s=step(s.x,s.y,s.vx,s.vy,a,w,h,.035);assert(s.x>=0&&s.x<=1764&&s.y>=0&&s.y<=896);}});

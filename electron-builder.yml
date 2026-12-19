@@ -1,0 +1,38 @@
+appId: com.floatail.desktop
+productName: FLOATAIL
+executableName: FLOATAIL
+directories:
+  output: dist
+  buildResources: build
+files:
+  - "*.js"
+  - "*.html"
+  - "*.css"
+  - package.json
+  - tray.png
+  - assets/**/*
+  - toy-art/**/*
+  - game-art/**/*
+  - soundscape/**/*
+  - "!*.test.js"
+asar: true
+npmRebuild: false
+win:
+  icon: build/icon.ico
+  signExecutable: false
+  target:
+    - target: nsis
+      arch: [x64]
+    - target: portable
+      arch: [x64]
+nsis:
+  artifactName: FLOATAIL-Setup-${version}.${ext}
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: FLOATAIL
+  deleteAppDataOnUninstall: false
+portable:
+  artifactName: FLOATAIL-Portable-${version}.${ext}
